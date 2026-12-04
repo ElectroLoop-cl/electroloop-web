@@ -151,16 +151,21 @@ function leerTabla(nombre) {
   return { sh: sh, encabezados: encabezados, filas: filas };
 }
 
+// Texto que empieza como fórmula (=, +, -, @) se guarda como texto: los datos vienen de formularios y correos.
+function seguro(v) {
+  return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+
 function agregar(nombre, obj) {
   const sh = hoja(nombre);
-  const fila = COLUMNAS[nombre].map((c) => (obj[c] === undefined || obj[c] === null ? '' : obj[c]));
+  const fila = COLUMNAS[nombre].map((c) => (obj[c] === undefined || obj[c] === null ? '' : seguro(obj[c])));
   sh.appendRow(fila);
 }
 
 function actualizar(tabla, fila, cambios) {
   Object.keys(cambios).forEach((c) => {
     const j = tabla.encabezados.indexOf(c);
-    if (j >= 0) tabla.sh.getRange(fila._fila, j + 1).setValue(cambios[c]);
+    if (j >= 0) tabla.sh.getRange(fila._fila, j + 1).setValue(seguro(cambios[c]));
     fila[c] = cambios[c];
   });
 }
