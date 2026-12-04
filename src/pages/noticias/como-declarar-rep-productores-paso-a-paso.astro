@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+import productos from '../../data/productos-prioritarios.json';
+
 const pasos = [
   {
     n: '1',
@@ -113,6 +115,19 @@ const pasos = [
           <li style="margin-bottom: 8px;"><strong>La afiliación a un sistema de gestión</strong> todavía aparece como "próximamente" en la nueva plataforma.</li>
           <li style="margin-bottom: 0;"><strong>Tus declaraciones anteriores</strong> quedaron en la sección "Histórico legado".</li>
         </ul>
+      </div>
+
+      <h2 style="font-size: 24px; font-weight: 700; color: #0a1628; margin: 40px 0 16px;">Todos los productos prioritarios del catálogo</h2>
+
+      <div style="overflow-x: auto; margin: 20px 0 32px;">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; background: white;">
+          <thead><tr style="background: #0a1628; color: white; text-align: left;"><th scope="col" style="padding: 10px 12px;">Producto</th><th scope="col" style="padding: 10px 12px;">Categorías en la plataforma</th></tr></thead>
+          <tbody>
+            {productos.map((x) => (
+              <tr style="border-bottom: 1px solid #e8ecf0;"><th scope="row" style="padding: 10px 12px; text-align: left; vertical-align: top; color: #0a1628; width: 36%;">{x.producto}</th><td style="padding: 10px 12px; color: #333;">{x.cat}</td></tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <h2 style="font-size: 24px; font-weight: 700; color: #0a1628; margin: 40px 0 16px;">¿Tienes que declarar aparatos eléctricos, electrónicos o pilas?</h2>
