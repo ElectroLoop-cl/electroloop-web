@@ -1,0 +1,171 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const pasos = [
+  {
+    n: '1',
+    t: 'Entra a REP Productores desde Ventanilla Única',
+    items: [
+      'Ingresa a Ventanilla Única del RETC (vu.mma.gob.cl) con tu Clave Única.',
+      'En "Mis Establecimientos", elige el establecimiento de tu empresa.',
+      'En "Sistemas Sectoriales Activos", busca "Sistemas REP" y presiona "Entrar". El sistema REP Productores se abre en una pestaña nueva.',
+      'En el inicio verás accesos rápidos a Mis productos, Agregar producto y Declaración anual, además de los comunicados del Ministerio.',
+    ],
+  },
+  {
+    n: '2',
+    t: 'Registra tus productos prioritarios (si aún no lo has hecho)',
+    items: [
+      'Ve a Productos prioritarios → Agregar producto.',
+      'Filtra el catálogo por nombre, categoría y subcategoría. En aparatos eléctricos y electrónicos encontrarás, entre otras, las categorías "aparatos de intercambio de temperatura" y "paneles fotovoltaicos". Las pilas son un producto aparte.',
+      'Presiona "Seleccionar" en cada producto que introduces al mercado y revisa el panel de solicitud: nombre, categoría y subcategoría.',
+      'Presiona "Activar" para enviar la solicitud a revisión.',
+    ],
+  },
+  {
+    n: '3',
+    t: 'Completa la declaración anual',
+    items: [
+      'Ve a Declaraciones → Declaración anual.',
+      'Verifica el RUT, la razón social y la fecha de la declaración.',
+      'Cada bloque corresponde a un producto prioritario con sus categorías. Completa solo los campos activos: toneladas y m³ aceptan hasta 10 dígitos y 2 decimales; unidades, hasta 10 dígitos.',
+      'Si no vendiste un producto en el período, marca "No declarar este período": los campos se bloquean y no necesitas adjuntar documentos.',
+      'El estado de cada producto indica si faltan datos, si está completo o si quedó como "No declara". El botón "Ver pendientes" te lleva directo a lo que falta.',
+    ],
+  },
+  {
+    n: '4',
+    t: 'Guarda o envía',
+    items: [
+      'Puedes guardar un borrador y volver después.',
+      'Cuando todos los productos estén completos, presiona "Enviar". La confirmación obligatoria se pide dentro de ese paso.',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Cómo declarar en REP Productores: paso a paso 2026"
+  description="Paso a paso para declarar en la nueva plataforma REP Productores: acceso por Ventanilla Única, registro de productos y declaración anual. Plazo: 31 de diciembre."
+>
+
+  <div style="background: #f8f9fa; min-height: 100vh; position: relative; z-index: 10;"><header style="background: #0a1628; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;">
+    <a href="/" style="display: flex; align-items: center; text-decoration: none;">
+      <img src="/logo-dark.png" alt="ElectroLoop" style="height: 36px;" />
+    </a>
+    <a href="/#contacto" style="background: #B97333; color: white; padding: 10px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;">
+      Contactar
+    </a>
+  </header>
+
+  <main style="max-width: 780px; margin: 0 auto; padding: 48px 24px 80px; font-family: Arial, Helvetica, sans-serif; color: #1a1a2e; line-height: 1.8;">
+
+    <nav style="font-size: 13px; color: #666; margin-bottom: 32px;">
+      <a href="/" style="color: #B97333; text-decoration: none;">Inicio</a>
+      <span style="margin: 0 8px;">›</span>
+      <a href="/noticias/" style="color: #B97333; text-decoration: none;">Noticias</a>
+      <span style="margin: 0 8px;">›</span>
+      <span>Declarar en REP Productores</span>
+    </nav>
+
+    <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 20px; flex-wrap: wrap;">
+      <span style="background: #e8f5e9; color: #1b5e20; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.5px;">
+        Guía práctica
+      </span>
+      <span style="color: #999; font-size: 13px;">3 de diciembre de 2026</span>
+      <span style="color: #999; font-size: 13px;">· 4 min lectura</span>
+    </div>
+
+    <h1 style="font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #0a1628; margin: 0 0 24px; line-height: 1.25;">
+      Cómo declarar en REP Productores: guía paso a paso de la nueva plataforma
+    </h1>
+
+    <p style="font-size: 19px; color: #444; margin: 0 0 40px; line-height: 1.7; border-left: 4px solid #B97333; padding-left: 20px;">
+      <strong>Respuesta corta:</strong> se entra por Ventanilla Única del RETC con Clave Única, luego a "Sistemas REP". Ahí registras tus productos prioritarios y completas la declaración anual, producto por producto. El plazo para declarar lo introducido al mercado en 2025 vence el <strong>31 de diciembre de 2026</strong>.
+    </p>
+
+    <article>
+
+      <div style="background: #eef4ff; border: 1px solid #c9dafc; border-radius: 10px; padding: 18px 22px; margin: 0 0 32px;">
+        <p style="margin: 0; color: #0a1628; font-size: 15px;"><strong>Actualizada al 3 de diciembre de 2026</strong> con la <a href="/noticias/declaracion-rep-2025-resolucion-6792/" style="color: #B97333;">Resolución Exenta N°6.792 del Ministerio del Medio Ambiente, publicada hoy en el Diario Oficial</a>, y la nueva plataforma REP Productores.</p>
+      </div>
+
+      <p>El Ministerio del Medio Ambiente estrenó a fines de octubre de 2026 una nueva versión de la plataforma REP Productores. Si declaraste en años anteriores, las pantallas cambiaron. Esta guía resume el recorrido actual, según las instrucciones que la propia plataforma muestra en su "Guía paso a paso".</p>
+
+      <div style="display: flex; flex-direction: column; gap: 16px; margin: 32px 0;">
+        {pasos.map(p => (
+          <div style="display: flex; gap: 16px; background: #f9fafc; border-radius: 10px; padding: 22px;">
+            <div style="background: #B97333; color: white; font-weight: 800; border-radius: 8px; min-width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px;">{p.n}</div>
+            <div>
+              <h2 style="font-size: 19px; font-weight: 700; color: #0a1628; margin: 0 0 8px; line-height: 1.4;">{p.t}</h2>
+              <ul style="list-style: disc; padding-left: 20px; margin: 0; color: #333; font-size: 15px;">
+                {p.items.map(i => <li style="margin-bottom: 6px;">{i}</li>)}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 8px; padding: 24px 28px; margin: 32px 0;">
+        <p style="font-weight: 700; color: #5d3b00; margin: 0 0 8px;">Antes de empezar</p>
+        <ul style="list-style: disc; padding-left: 20px; margin: 0; color: #333;">
+          <li style="margin-bottom: 8px;"><strong>Si estás en un sistema de gestión</strong>, este declara en tu nombre los productos que cubre y la información aparece automáticamente en tu declaración. Tú declaras solo lo que no cubre.</li>
+          <li style="margin-bottom: 8px;"><strong>La afiliación a un sistema de gestión</strong> todavía aparece como "próximamente" en la nueva plataforma.</li>
+          <li style="margin-bottom: 0;"><strong>Tus declaraciones anteriores</strong> quedaron en la sección "Histórico legado".</li>
+        </ul>
+      </div>
+
+      <h2 style="font-size: 24px; font-weight: 700; color: #0a1628; margin: 40px 0 16px;">¿Tienes que declarar aparatos eléctricos, electrónicos o pilas?</h2>
+
+      <p>Sí, si introduces estos productos al mercado nacional: los vendes por primera vez, los importas o los vendes con tu marca. Se declaran según las categorías del DS N°22. Revisa <a href="/noticias/declaracion-rep-2025-resolucion-6792/" style="color: #B97333;">qué pide la Resolución Exenta 6.792 y quién cuenta como productor</a>.</p>
+
+      <div style="background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 100%); border-radius: 16px; padding: 40px; text-align: center; margin: 48px 0 0; color: white;">
+        <h3 style="font-size: 22px; font-weight: 800; margin: 0 0 12px;">¿Necesitas asesoría REP?</h3>
+        <p style="opacity: 0.9; margin: 0 auto 20px; max-width: 520px; font-size: 16px;">
+          Te acompañamos desde la primera pregunta hasta la declaración enviada.
+        </p>
+        <ul style="list-style: none; padding: 0; margin: 0 auto 28px; max-width: 420px; text-align: left; font-size: 15px;">
+          <li style="margin-bottom: 6px;">✓ Saber si tu empresa está afecta a la Ley REP</li>
+          <li style="margin-bottom: 6px;">✓ Ordenar tus datos de ventas e importaciones como línea base</li>
+          <li style="margin-bottom: 6px;">✓ Clasificar tus productos y preparar la declaración</li>
+          <li>✓ Estimar tus metas y planificar el cumplimiento</li>
+        </ul>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <a href="/#contacto" style="background: #B97333; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block;">Pedir asesoría REP →</a>
+          <a href="/calculadora/" style="background: transparent; color: white; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-block; border: 1px solid rgba(255,255,255,0.5);">Calcular mis metas</a>
+        </div>
+      </div>
+
+      <p style="font-size: 13px; color: #888; margin: 40px 0 0;">
+        Fuentes: plataforma REP Productores y Ventanilla Única del Ministerio del Medio Ambiente (revisadas el 3 de diciembre de 2026); Resolución Exenta N°6.792. Las pantallas pueden cambiar: el Ministerio anunció mejoras progresivas a la plataforma.
+      </p>
+
+    </article>
+
+    <div style="margin-top: 56px; padding-top: 40px; border-top: 1px solid #e8ecf0;">
+      <p style="font-weight: 700; color: #0a1628; margin: 0 0 16px;">Artículos relacionados:</p>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="/noticias/declaracion-rep-2025-resolucion-6792/" style="color: #B97333; text-decoration: none; font-size: 15px;">→ Declaración REP: plazo hasta el 31 de diciembre para informar 2025</a>
+        <a href="/noticias/metas-ds-22-aparatos-electronicos-pilas/" style="color: #B97333; text-decoration: none; font-size: 15px;">→ Metas del DS N°22: tabla por año</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer style="background: #0a1628; color: #aaa; text-align: center; padding: 32px 24px; font-size: 14px;">
+    <p style="margin: 0 0 8px;"><a href="/" style="color: white; text-decoration: none; font-weight: 600;">ElectroLoop SpA</a> — Gestor RAEE integrador</p>
+    <p style="margin: 0;"><a href="/noticias/" style="color: #B97333; text-decoration: none;">← Volver a noticias</a></p>
+  </footer>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Cómo declarar en REP Productores",
+    "description": "Pasos para declarar productos prioritarios en la plataforma REP Productores del Ministerio del Medio Ambiente de Chile.",
+    "inLanguage": "es-CL",
+    "datePublished": "2026-12-03",
+    "step": pasos.map((p, i) => ({ "@type": "HowToStep", "position": i + 1, "name": p.t, "text": p.items.join(' ') })),
+  })} />
+
+</div>
+</Layout>
