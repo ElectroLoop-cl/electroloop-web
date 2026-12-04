@@ -20,14 +20,14 @@ const faqs = [
   },
   {
     q: '¿Puedo regalar o vender los computadores antiguos de la empresa?',
-    a: 'Sí, reutilizar es la mejor opción ambiental, pero solo después de un borrado seguro certificado y de desvincular el equipo de las cuentas corporativas. Entregar equipos sin borrar expone datos de clientes y trabajadores, y desde diciembre de 2026 eso puede significar sanciones bajo la Ley 21.719.',
+    a: 'Sí, reutilizar es la mejor opción ambiental, pero solo después de un borrado seguro certificado y de desvincular el equipo de las cuentas corporativas. Entregar equipos sin borrar expone datos de clientes y trabajadores, y desde el 15 de octubre de 2027 eso puede significar sanciones bajo la Ley 21.719.',
   },
 ];
 ---
 
 <Layout
-  title="Cómo dar de baja computadores de una empresa (guía 2026)"
-  description="Paso a paso: inventario, borrado seguro de datos, retiro con gestor autorizado y los certificados que debes exigir. Incluye la Ley 21.719 de datos personales."
+  title="Dar de baja computadores de empresa: 5 pasos y certificados"
+  description="Qué hacer con los computadores en desuso de tu empresa: inventario, borrado seguro de datos, retiro y los certificados que debes exigir."
 >
 
   <div style="background: #f8f9fa; min-height: 100vh; position: relative; z-index: 10;"><header style="background: #0a1628; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between;">
@@ -89,7 +89,7 @@ const faqs = [
 
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 24px 0 32px;">
         {[
-          { t: 'Datos personales: Ley 21.719', d: 'Desde el 1 de diciembre de 2026 rige la nueva ley de protección de datos personales, con una agencia fiscalizadora propia y multas de hasta 20.000 UTM. Un disco con datos de clientes o trabajadores que termina en manos de terceros es una filtración.' },
+          { t: 'Datos personales: Ley 21.719', d: 'Desde el 15 de octubre de 2027 regirá la nueva ley de protección de datos personales, con una agencia fiscalizadora propia y multas de hasta 20.000 UTM. Un disco con datos de clientes o trabajadores que termina en manos de terceros es una filtración.' },
           { t: 'Residuos electrónicos: Ley REP', d: 'Los computadores son aparatos eléctricos y electrónicos, un producto prioritario de la Ley REP N° 20.920. Quien genera esos residuos debe entregarlos a un gestor autorizado, no a la basura ni al comercio informal.' },
         ].map(item => (
           <div style="background: #f9fafc; border-radius: 10px; padding: 24px; border-top: 4px solid #B97333;">

@@ -23,6 +23,8 @@ Tagline: "Cerramos el loop. Recursos infinitos."
 - [Gestión RAEE en Chile](https://electroloop.cl/gestion-raee-chile): panorama de la gestión de residuos electrónicos.
 - [Calculadora REP](https://electroloop.cl/calculadora/): estima obligaciones de valorización a 10 años según el DS N°22/2025.
 - [Metas del DS N°22 por año](https://electroloop.cl/noticias/metas-ds-22-aparatos-electronicos-pilas/): tabla a 10 años para pilas, aparatos eléctricos y electrónicos.
+- [Cómo declarar en REP Productores](https://electroloop.cl/noticias/como-declarar-rep-productores-paso-a-paso/): paso a paso de la nueva plataforma REP.
+- Asesoría REP: ayudamos a saber si tu empresa está afecta, armar la línea base de ventas e importaciones y preparar la declaración. Contacto: https://electroloop.cl/#contacto
 - [Noticias RAEE](https://electroloop.cl/noticias): actualidad regulatoria.
 
 ## Preguntas frecuentes
