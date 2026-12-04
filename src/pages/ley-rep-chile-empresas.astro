@@ -5,10 +5,12 @@ import FondoParticulas from '../components/v2/FondoParticulas.astro';
 import AnimacionesEntrada from '../components/v2/AnimacionesEntrada.astro';
 import ConoceElectroLoop from '../components/v2/ConoceElectroLoop.astro';
 
+import productos from '../data/productos-prioritarios.json';
+
 const obligaciones = [
   { num: '01', title: 'Inscribirse como productor', desc: 'Registro en el sistema del Ministerio del Medio Ambiente antes de comercializar productos en Chile.' },
   { num: '02', title: 'Cumplir metas anuales de recolección', desc: 'El DS 22/2025 fija metas crecientes, exigibles desde mayo de 2028: la general parte en 3 % y llega a 45 % el décimo año.' },
-  { num: '03', title: 'Contratar gestores RAEE autorizados', desc: 'Los RAEE recolectados deben entregarse exclusivamente a gestores autorizados por la SMA.' },
+  { num: '03', title: 'Contratar gestores RAEE autorizados', desc: 'Los RAEE recolectados deben entregarse a gestores que cuenten con las autorizaciones correspondientes.' },
   { num: '04', title: 'Reportar anualmente al Ministerio', desc: 'Informe anual acreditando cumplimiento de metas, con certificados emitidos por el gestor.' },
   { num: '05', title: 'Financiar el sistema de gestión', desc: 'El productor financia recolección y tratamiento, ya sea mediante un sistema de gestión individual o colectivo.' },
 ];
@@ -35,6 +37,7 @@ const pasos = [
 ];
 
 const faqs = [
+  { q: '¿Cuáles son los productos prioritarios?', a: 'En la plataforma REP Productores se registran aparatos eléctricos y electrónicos, pilas, baterías, aceites lubricantes, envases y embalajes, neumáticos, textiles y diarios, revistas y periódicos. Las obligaciones y metas dependen de cada producto.' },
   { q: '¿Desde cuándo rigen las metas para RAEE?', a: 'El DS 22/2025 se publicó en el Diario Oficial el 7 de mayo de 2026. Sus metas de recolección y valorización son exigibles desde mayo de 2028 y aumentan durante diez años.' },
   { q: '¿Qué pasa si soy una PYME pequeña?', a: 'Las obligaciones dependen de lo que introduces al mercado y de lo que establecen la ley y el decreto para tu caso. Revisa tu situación con la calculadora o escríbenos.' },
   { q: '¿Puedo cumplir de forma individual o debo unirme a un sistema colectivo?', a: 'La ley permite cumplir mediante un sistema de gestión individual o uno colectivo. ElectroLoop coordina la recolección, la valorización y los certificados con partners que cuentan con todas las autorizaciones.' },
@@ -63,14 +66,14 @@ const faqs = [
       <span class="lr-h1-thin">PARA EMPRESAS</span>
     </h1>
     <p class="lr-lead">
-      Obligaciones, plazos, multas y cómo cumplir con la gestión de residuos
-      electrónicos bajo la Ley N° 20.920 y el DS 22/2025.
+      Productos prioritarios, obligaciones, plazos, multas y cómo cumplir bajo la Ley N° 20.920, con foco en residuos electrónicos y pilas (DS 22/2025).
     </p>
     <nav class="lr-indice" aria-label="Índice de contenidos">
       <span class="lr-indice-label v2-mono v2-mono--steel">[ EN ESTA GUÍA ]</span>
       <ol class="lr-indice-list v2-mono">
         <li><a href="#que-es">Qué es la Ley REP</a></li>
         <li><a href="#quienes">A qué empresas aplica</a></li>
+        <li><a href="#productos">Productos prioritarios</a></li>
         <li><a href="#obligaciones">Obligaciones concretas</a></li>
         <li><a href="#multas">Multas y sanciones</a></li>
         <li><a href="#como-cumplir">Cómo cumplir paso a paso</a></li>
@@ -106,7 +109,17 @@ const faqs = [
       <h2 class="sh-name">¿A Qué Empresas Aplica?</h2>
       <i class="v2-drawline" aria-hidden="true"></i>
     </header>
-    <p class="lr-intro">La ley aplica a los <strong>productores</strong>: fabricantes, importadores, marcas propias y vendedores por comercio electrónico que introducen AEE al mercado chileno. Tres categorías reguladas:</p>
+    <p class="lr-intro">La ley aplica a los <strong>productores</strong>: fabricantes, importadores, marcas propias y vendedores por comercio electrónico que introducen productos prioritarios al mercado chileno.</p>
+    <h3 class="lr-cat-name" id="productos" style="margin: 0 0 16px;">Todos los productos prioritarios</h3>
+    <div class="lr-cat-grid">
+      {productos.map((x) => (
+        <div class="lr-cat-card">
+          <h4 class="lr-cat-name">{x.producto}</h4>
+          <ul class="lr-cat-items v2-mono"><li>{x.cat}</li><li>{x.nota}</li></ul>
+        </div>
+      ))}
+    </div>
+    <p class="lr-intro" style="margin-top: 48px;">Para aparatos eléctricos y electrónicos, nuestra especialidad, el DS 22/2025 define estas categorías:</p>
     <div class="lr-cat-grid">
       {categorias.map((c) => (
         <div class="lr-cat-card">

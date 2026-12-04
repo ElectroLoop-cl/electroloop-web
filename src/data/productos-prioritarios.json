@@ -1,0 +1,10 @@
+[
+  { "producto": "Aparatos eléctricos y electrónicos", "cat": "Intercambio de temperatura, paneles fotovoltaicos y otros aparatos", "nota": "Se declara por categorías del DS N°22/2025. Metas desde mayo de 2028." },
+  { "producto": "Pilas", "cat": "Pilas", "nota": "Se declaran aparte, según el DS N°22/2025. Metas desde mayo de 2028." },
+  { "producto": "Baterías", "cat": "Plomo-ácido, iones de litio y otras baterías", "nota": "Incluidas en la declaración de la Res. Ex. 6.792." },
+  { "producto": "Aceites lubricantes", "cat": "Recuperables y no recuperables", "nota": "Incluidos en la declaración de la Res. Ex. 6.792." },
+  { "producto": "Envases y embalajes", "cat": "Domiciliarios y no domiciliarios, por material: plásticos, metal, vidrio, papel y cartón, cartón para líquidos, madera y otros", "nota": "Tienen metas vigentes (DS N°12/2020). La Res. Ex. 6.792 cubre casos específicos, como productores de menos de 300 kg al año." },
+  { "producto": "Neumáticos", "cat": "Macizos, categoría A, categoría B y bicicletas, sillas de ruedas y similares", "nota": "Tienen decreto de metas vigente. La Res. Ex. 6.792 cubre las categorías excluidas de metas." },
+  { "producto": "Textiles", "cat": "Prendas de vestir, textiles del hogar, calzado, accesorios y otros", "nota": "Incluidos en la declaración de la Res. Ex. 6.792." },
+  { "producto": "Diarios, revistas y periódicos", "cat": "Diarios, revistas y periódicos", "nota": "Incluidos en la declaración de la Res. Ex. 6.792." }
+]
