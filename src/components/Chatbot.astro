@@ -1,369 +1,232 @@
 ---
-// Chatbot.astro — Asistente virtual ElectroLoop
+// Chatbot.astro — Claudio, asistente de ElectroLoop (respuestas guiadas, sin IA).
+// Estilo Blueprint. Se carga una sola vez desde BlueprintLayout.
 ---
 
-<!-- Chatbot container -->
-<div id="chatbot-container" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-
-  <!-- Chat window -->
-  <div
-    id="chat-window"
-    class="hidden flex-col rounded-2xl overflow-hidden shadow-2xl"
-    style="width: 320px; background: #0B1B32; border: 1px solid rgba(185,115,51,0.3);"
-  >
-    <!-- Header -->
-    <div
-      class="flex items-center justify-between px-4 py-3 flex-shrink-0"
-      style="background: linear-gradient(135deg, #0d2444, #0B1B32); border-bottom: 1px solid rgba(185,115,51,0.2);"
-    >
-      <div class="flex items-center gap-3">
-        <div
-          class="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-          style="background: rgba(185,115,51,0.2); border: 1px solid rgba(185,115,51,0.3);"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="#B97333" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white leading-tight">Claudio</p>
-          <div class="flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>
-            <p class="text-xs" style="color: #8E9297;">En línea</p>
-          </div>
-        </div>
+<div id="cl-root" class="cl-root">
+  <section id="cl-window" class="cl-window" role="dialog" aria-label="Claudio, asistente de ElectroLoop" hidden>
+    <header class="cl-head">
+      <div class="cl-head-id">
+        <span class="cl-dot" aria-hidden="true"></span>
+        <span class="cl-name v2-mono">[ CLAUDIO · ASISTENTE ]</span>
       </div>
-      <button
-        id="chat-close"
-        class="w-7 h-7 flex items-center justify-center rounded-full transition-all duration-200 hover:bg-white/10"
-        style="color: rgba(255,255,255,0.5);"
-        aria-label="Cerrar chat"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
-    </div>
+      <button id="cl-close" class="cl-close v2-mono" type="button" aria-label="Cerrar el chat">[ X ]</button>
+    </header>
+    <div id="cl-messages" class="cl-messages" role="log" aria-live="polite"></div>
+    <div id="cl-replies" class="cl-replies"></div>
+    <p class="cl-foot v2-mono">RESPUESTAS GUIADAS · NO REEMPLAZAN ASESORÍA</p>
+  </section>
 
-    <!-- Messages -->
-    <div
-      id="chat-messages"
-      class="flex flex-col gap-3 p-4 overflow-y-auto"
-      style="min-height: 280px; max-height: 340px;"
-    ></div>
-
-    <!-- Quick replies -->
-    <div
-      id="quick-replies"
-      class="px-4 pb-4 flex flex-wrap gap-2"
-    ></div>
-  </div>
-
-  <!-- Toggle button -->
-  <button
-    id="chat-toggle"
-    class="w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl"
-    style="background: #B97333; box-shadow: 0 4px 20px rgba(185,115,51,0.4);"
-    aria-label="Abrir asistente virtual"
-  >
-    <svg id="chat-icon-open" class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
-    </svg>
-    <svg id="chat-icon-close" class="w-6 h-6 text-white hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-    </svg>
+  <button id="cl-toggle" class="cl-toggle v2-mono" type="button" aria-expanded="false" aria-controls="cl-window" data-cursor="[ AYUDA ]">
+    <span class="cl-dot" aria-hidden="true"></span>
+    <span id="cl-toggle-label">¿NECESITAS AYUDA?</span>
   </button>
 </div>
 
+<style is:global>
+  .cl-root { position: fixed; right: clamp(14px, 2vw, 28px); bottom: clamp(14px, 2vw, 28px); z-index: 85; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: var(--font-display); }
+  .cl-dot { width: 7px; height: 7px; background: var(--copper); border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .cl-toggle { display: inline-flex; align-items: center; gap: 10px; background: var(--abyssal-deep); color: var(--ceramic); border: 1px solid var(--copper); padding: 14px 18px; cursor: pointer; transition: background 0.3s var(--ease-blueprint), color 0.3s var(--ease-blueprint); }
+  .cl-toggle:hover { background: var(--copper); color: var(--abyssal); }
+  .cl-toggle:hover .cl-dot { background: var(--abyssal); }
+  .cl-window { width: min(380px, calc(100vw - 28px)); background: var(--abyssal); border: 1px solid rgba(184, 115, 51, 0.45); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; max-height: min(560px, calc(100vh - 120px)); }
+  .cl-window[hidden] { display: none; }
+  .cl-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid rgba(184, 115, 51, 0.35); background: var(--abyssal-deep); }
+  .cl-head-id { display: flex; align-items: center; gap: 10px; }
+  .cl-name { color: var(--ceramic); font-size: 0.66rem; }
+  .cl-close { background: none; border: 0; color: var(--steel); cursor: pointer; font-size: 0.66rem; padding: 6px 4px; }
+  .cl-close:hover { color: var(--copper); }
+  .cl-messages { overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-height: 150px; }
+  .cl-msg { max-width: 92%; font-size: 0.86rem; line-height: 1.55; padding: 10px 14px; animation: cl-in 0.3s var(--ease-blueprint) both; }
+  .cl-msg.bot { align-self: flex-start; background: rgba(244, 244, 244, 0.06); border-left: 2px solid var(--copper); color: var(--ceramic); }
+  .cl-msg.user { align-self: flex-end; border: 1px solid var(--copper); color: var(--copper-light); }
+  .cl-typing { align-self: flex-start; display: flex; gap: 5px; padding: 12px 14px; background: rgba(244, 244, 244, 0.06); border-left: 2px solid var(--copper); }
+  .cl-typing i { width: 5px; height: 5px; background: var(--copper); border-radius: 50%; animation: cl-blink 1s infinite; }
+  .cl-typing i:nth-child(2) { animation-delay: 0.2s; }
+  .cl-typing i:nth-child(3) { animation-delay: 0.4s; }
+  .cl-replies { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
+  .cl-chip { background: transparent; color: var(--ceramic); border: 1px solid rgba(184, 115, 51, 0.6); padding: 8px 12px; font-family: var(--font-display); font-size: 0.76rem; font-weight: 600; line-height: 1.2; cursor: pointer; text-decoration: none; transition: background 0.25s var(--ease-blueprint), color 0.25s var(--ease-blueprint); }
+  .cl-chip:hover, .cl-chip:focus-visible { background: var(--copper); color: var(--abyssal); }
+  .cl-foot { margin: 0; padding: 8px 16px; border-top: 1px solid rgba(142, 146, 151, 0.25); color: var(--steel); font-size: 0.56rem; text-align: center; }
+  @keyframes cl-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes cl-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  @media (max-width: 640px) {
+    .cl-toggle { padding: 12px 14px; font-size: 0.6rem; }
+    .cl-window { max-height: calc(100vh - 100px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cl-msg { animation: none; }
+    .cl-typing i { animation: none; opacity: 0.7; }
+  }
+</style>
+
 <script>
-  type Lang = 'es' | 'en';
+  interface Option { text: string; id?: string; href?: string; }
+  interface Reply { text: string; options: Option[] | null; }
 
-  interface Option { text: string; id: string; }
-  interface Response { text: string; options: Option[] | null; }
+  const INICIO: Option[] = [
+    { text: '¿Mi empresa está afecta a la Ley REP?', id: 'afecta' },
+    { text: '¿Cómo declaro en REP?', id: 'declarar' },
+    { text: 'Retiro de equipos', id: 'retiro' },
+    { text: 'Destrucción de datos', id: 'datos' },
+    { text: 'Asesoría REP', id: 'asesoria' },
+    { text: 'Hablar con una persona', id: 'contacto' },
+  ];
 
-  const chatData: Record<Lang, {
-    welcome: string;
-    initialOptions: Option[];
-    responses: Record<string, Response>;
-  }> = {
-    es: {
-      welcome: '¡Hola! Soy Claudio, el asistente de ElectroLoop. ¿En qué puedo ayudarte hoy?',
-      initialOptions: [
-        { text: '¿Qué servicios ofrecen?', id: 'services' },
-        { text: '¿Cómo funciona el proceso?', id: 'process' },
-        { text: '¿Cuánto demora el retiro?', id: 'timing' },
-        { text: '¿Qué es la Ley REP?', id: 'rep' },
-        { text: 'Quiero contactarlos', id: 'contact' },
+  const WELCOME = 'Hola, soy Claudio, el asistente de ElectroLoop. ¿Qué necesitas saber?';
+
+  const R: Record<string, Reply> = {
+    afecta: {
+      text: 'Es productor quien introduce un producto prioritario al mercado chileno: lo vende por primera vez, lo vende con marca propia o lo importa para uso profesional.\n\nLos productos prioritarios son aparatos eléctricos y electrónicos, pilas, baterías, aceites lubricantes, envases y embalajes, neumáticos, textiles, y diarios, revistas y periódicos.',
+      options: [
+        { text: 'Ver la guía completa', href: '/ley-rep-chile-empresas/' },
+        { text: 'Calcular mis metas', href: '/calculadora/' },
+        { text: 'Asesoría REP', id: 'asesoria' },
       ],
-      responses: {
-        services: {
-          text: 'Ofrecemos tres servicios principales:\n\n• Recolección y destrucción de datos\n• Tratamiento y valorización de materiales\n• Gestión REP y reportería\n\n¿Sobre cuál quieres saber más?',
-          options: [
-            { text: 'Recolección y datos', id: 'svc_collection' },
-            { text: 'Valorización', id: 'svc_recovery' },
-            { text: 'Gestión REP', id: 'svc_rep' },
-            { text: 'Volver', id: 'back' },
-          ],
-        },
-        svc_collection: {
-          text: 'Coordinamos el retiro de tus equipos directamente en tus instalaciones con flota propia. Cada dispositivo recibe borrado seguro de datos y recibes un certificado individual por cada equipo.',
-          options: [
-            { text: 'Ver todos los servicios', id: 'services' },
-            { text: 'Agendar un retiro', id: 'contact' },
-          ],
-        },
-        svc_recovery: {
-          text: 'Desmontamos y clasificamos cada componente para recuperar metales como cobre, oro, plata y paladio. Los materiales regresan al ciclo productivo como materia prima secundaria.',
-          options: [
-            { text: 'Ver todos los servicios', id: 'services' },
-            { text: 'Contactar', id: 'contact' },
-          ],
-        },
-        svc_rep: {
-          text: 'Gestionamos tu obligación REP de principio a fin: registro, reportería y documentación para el Ministerio del Medio Ambiente. Tú te concentras en tu negocio y nosotros cerramos el ciclo.',
-          options: [
-            { text: '¿Qué es la Ley REP?', id: 'rep' },
-            { text: 'Contactar', id: 'contact' },
-          ],
-        },
-        process: {
-          text: 'El proceso tiene 6 pasos:\n\n1. Retiro en tus instalaciones\n2. Recepción y pesaje\n3. Destrucción de datos\n4. Desmantelamiento\n5. Valorización de materiales\n6. Certificado en tu correo\n\nTodo documentado y trazable.',
-          options: [
-            { text: '¿Cuánto demora?', id: 'timing' },
-            { text: 'Agendar un retiro', id: 'contact' },
-          ],
-        },
-        timing: {
-          text: 'Coordinamos el retiro dentro de 48 a 72 horas de tu solicitud. El certificado final lo recibes dentro de 5 días hábiles.',
-          options: [
-            { text: 'Agendar un retiro', id: 'contact' },
-            { text: 'Más preguntas', id: 'back' },
-          ],
-        },
-        rep: {
-          text: 'La Ley REP (N°20.920) obliga a productores e importadores a hacerse responsables del fin de vida de sus productos. ElectroLoop te ayuda a cumplir esta obligación de forma simple y documentada.',
-          options: [
-            { text: '¿Cómo me ayudan?', id: 'svc_rep' },
-            { text: 'Contactar', id: 'contact' },
-          ],
-        },
-        contact: {
-          text: 'Puedes escribirnos a contacto@electroloop.cl o llenar el formulario de contacto en esta página. Te respondemos a la brevedad.',
-          options: [
-            { text: 'Ir al formulario', id: 'goto_form' },
-            { text: 'Más preguntas', id: 'back' },
-          ],
-        },
-        back: {
-          text: '¿En qué más puedo ayudarte?',
-          options: null,
-        },
-      },
     },
-    en: {
-      welcome: 'Hi! I\'m Claudio, the ElectroLoop assistant. How can I help you today?',
-      initialOptions: [
-        { text: 'What services do you offer?', id: 'services' },
-        { text: 'How does the process work?', id: 'process' },
-        { text: 'How long does pickup take?', id: 'timing' },
-        { text: 'What is REP Law?', id: 'rep' },
-        { text: 'I want to get in touch', id: 'contact' },
+    declarar: {
+      text: 'La declaración de lo introducido al mercado en 2025 vence el 31 de diciembre de 2026 (Resolución Exenta 6.792).\n\nSe hace en Ventanilla Única del RETC, en Sistemas REP → REP Productores.',
+      options: [
+        { text: 'Ver el paso a paso', href: '/noticias/como-declarar-rep-productores-paso-a-paso/' },
+        { text: 'Asesoría REP', id: 'asesoria' },
+        { text: 'Volver', id: 'volver' },
       ],
-      responses: {
-        services: {
-          text: 'We offer three main services:\n\n• Collection & data destruction\n• Material treatment & recovery\n• REP management & reporting\n\nWhich would you like to know more about?',
-          options: [
-            { text: 'Collection & data', id: 'svc_collection' },
-            { text: 'Recovery', id: 'svc_recovery' },
-            { text: 'REP Management', id: 'svc_rep' },
-            { text: 'Back', id: 'back' },
-          ],
-        },
-        svc_collection: {
-          text: 'We coordinate equipment pickup directly at your facilities using our own fleet. Each device receives secure data erasure and you get an individual certificate for every unit processed.',
-          options: [
-            { text: 'View all services', id: 'services' },
-            { text: 'Schedule a pickup', id: 'contact' },
-          ],
-        },
-        svc_recovery: {
-          text: 'We dismantle and classify each component to recover metals like copper, gold, silver, and palladium. Materials re-enter the productive cycle as secondary raw materials.',
-          options: [
-            { text: 'View all services', id: 'services' },
-            { text: 'Contact us', id: 'contact' },
-          ],
-        },
-        svc_rep: {
-          text: 'We manage your full REP obligation: registration, reporting and documentation for the Ministry of the Environment. You focus on your business and we close the loop.',
-          options: [
-            { text: 'What is REP Law?', id: 'rep' },
-            { text: 'Contact us', id: 'contact' },
-          ],
-        },
-        process: {
-          text: 'Our process has 6 steps:\n\n1. Pickup at your premises\n2. Reception & weighing\n3. Data destruction\n4. Dismantling\n5. Material recovery\n6. Certificate in your inbox\n\nFully documented and traceable.',
-          options: [
-            { text: 'How long does it take?', id: 'timing' },
-            { text: 'Schedule a pickup', id: 'contact' },
-          ],
-        },
-        timing: {
-          text: 'We coordinate pickup within 48 to 72 hours of your request. You receive the final certificate within 5 business days.',
-          options: [
-            { text: 'Schedule a pickup', id: 'contact' },
-            { text: 'More questions', id: 'back' },
-          ],
-        },
-        rep: {
-          text: 'REP Law (N°20.920) requires producers and importers to take responsibility for the end-of-life of their products. ElectroLoop helps you comply simply and with full documentation.',
-          options: [
-            { text: 'How do you help?', id: 'svc_rep' },
-            { text: 'Contact us', id: 'contact' },
-          ],
-        },
-        contact: {
-          text: 'You can write to us at contacto@electroloop.cl or fill out the contact form on this page. We\'ll get back to you shortly.',
-          options: [
-            { text: 'Go to contact form', id: 'goto_form' },
-            { text: 'More questions', id: 'back' },
-          ],
-        },
-        back: {
-          text: 'What else can I help you with?',
-          options: null,
-        },
-      },
     },
+    retiro: {
+      text: 'Retiramos equipos electrónicos en todo Chile, en coordinación con partners que cuentan con todas las autorizaciones. Cada retiro queda con trazabilidad y recibes la documentación.\n\nEl valor depende del volumen y del tipo de equipos: cuéntanos qué tienes y te cotizamos.',
+      options: [
+        { text: 'Retiro en Santiago', href: '/retiro-equipos-electronicos-santiago/' },
+        { text: 'Pedir cotización', id: 'contacto' },
+        { text: 'Volver', id: 'volver' },
+      ],
+    },
+    datos: {
+      text: 'Destruimos la información de discos y equipos con registro por número de serie y certificado. Es lo que conviene exigir cuando un equipo sale de la empresa.',
+      options: [
+        { text: 'Destrucción de discos duros', href: '/destruccion-certificada-discos-duros/' },
+        { text: 'Pedir cotización', id: 'contacto' },
+        { text: 'Volver', id: 'volver' },
+      ],
+    },
+    asesoria: {
+      text: 'La asesoría REP te ayuda a:\n\n• Saber si tu empresa está afecta\n• Ordenar tu línea base de ventas e importaciones\n• Preparar la declaración\n• Estimar tus metas y planificar el cumplimiento',
+      options: [
+        { text: 'Pedir asesoría REP', id: 'contacto' },
+        { text: 'Volver', id: 'volver' },
+      ],
+    },
+    contacto: {
+      text: 'Escríbenos a contacto@electroloop.cl o déjanos tus datos en el formulario.',
+      options: [
+        { text: 'Ir al formulario', id: 'form' },
+        { text: 'Volver', id: 'volver' },
+      ],
+    },
+    volver: { text: '¿Qué más necesitas saber?', options: null },
   };
 
-  const toggle    = document.getElementById('chat-toggle')!;
-  const chatWin   = document.getElementById('chat-window')!;
-  const closeBtn  = document.getElementById('chat-close')!;
-  const msgEl     = document.getElementById('chat-messages')!;
-  const repliesEl = document.getElementById('quick-replies')!;
-  const iconOpen  = document.getElementById('chat-icon-open')!;
-  const iconClose = document.getElementById('chat-icon-close')!;
+  const root = document.getElementById('cl-root');
+  const win = document.getElementById('cl-window') as HTMLElement | null;
+  const toggle = document.getElementById('cl-toggle') as HTMLButtonElement | null;
+  const closeBtn = document.getElementById('cl-close');
+  const msgs = document.getElementById('cl-messages');
+  const replies = document.getElementById('cl-replies');
+  const label = document.getElementById('cl-toggle-label');
 
-  let isOpen = false;
-  let initialized = false;
+  if (root && win && toggle && closeBtn && msgs && replies && label) {
+    let open = false;
+    let started = false;
 
-  function getLang(): Lang {
-    return (localStorage.getItem('electroloop-lang') || 'es') as Lang;
-  }
+    const track = (id: string) => {
+      try { (window as any).posthog?.capture('chatbot_opcion', { opcion: id, pagina: location.pathname }); } catch (e) { /* sin analítica */ }
+    };
 
-  function addMessage(text: string, isBot = true) {
-    const wrapper = document.createElement('div');
-    wrapper.className = `flex ${isBot ? 'justify-start' : 'justify-end'} chat-msg`;
-    wrapper.style.cssText = 'animation: fadeInUp 0.25s ease forwards; opacity: 0;';
+    const addMsg = (text: string, bot: boolean) => {
+      const d = document.createElement('div');
+      d.className = 'cl-msg ' + (bot ? 'bot' : 'user');
+      text.split('\n').forEach((line, i) => {
+        if (i) d.appendChild(document.createElement('br'));
+        d.appendChild(document.createTextNode(line));
+      });
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+    };
 
-    const bubble = document.createElement('div');
-    bubble.style.cssText = isBot
-      ? 'max-width:85%; background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.9); border-radius:4px 16px 16px 16px; padding:10px 14px; font-size:13px; line-height:1.55;'
-      : 'max-width:85%; background:#B97333; color:white; border-radius:16px 16px 4px 16px; padding:10px 14px; font-size:13px; line-height:1.55;';
-    bubble.innerHTML = text.replace(/\n/g, '<br>');
+    const typing = (on: boolean) => {
+      document.getElementById('cl-typing')?.remove();
+      if (!on) return;
+      const t = document.createElement('div');
+      t.id = 'cl-typing';
+      t.className = 'cl-typing';
+      t.innerHTML = '<i></i><i></i><i></i>';
+      msgs.appendChild(t);
+      msgs.scrollTop = msgs.scrollHeight;
+    };
 
-    wrapper.appendChild(bubble);
-    msgEl.appendChild(wrapper);
-    msgEl.scrollTop = msgEl.scrollHeight;
-  }
+    const showReplies = (opts: Option[]) => {
+      replies.innerHTML = '';
+      opts.forEach((o) => {
+        if (o.href) {
+          const a = document.createElement('a');
+          a.className = 'cl-chip';
+          a.href = o.href;
+          a.textContent = o.text + ' →';
+          a.addEventListener('click', () => track('enlace:' + o.href));
+          replies.appendChild(a);
+        } else {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'cl-chip';
+          b.textContent = o.text;
+          b.addEventListener('click', () => pick(o.id as string, o.text));
+          replies.appendChild(b);
+        }
+      });
+    };
 
-  function showTyping() {
-    const t = document.createElement('div');
-    t.id = 'typing-indicator';
-    t.className = 'flex justify-start';
-    t.innerHTML = `<div style="background:rgba(255,255,255,0.07); border-radius:4px 16px 16px 16px; padding:10px 14px;">
-      <span style="display:flex;gap:4px;align-items:center;">
-        <span style="width:6px;height:6px;border-radius:50%;background:#B97333;animation:bounceSlow 1s infinite 0s;display:inline-block;"></span>
-        <span style="width:6px;height:6px;border-radius:50%;background:#B97333;animation:bounceSlow 1s infinite 0.2s;display:inline-block;"></span>
-        <span style="width:6px;height:6px;border-radius:50%;background:#B97333;animation:bounceSlow 1s infinite 0.4s;display:inline-block;"></span>
-      </span>
-    </div>`;
-    msgEl.appendChild(t);
-    msgEl.scrollTop = msgEl.scrollHeight;
-  }
+    const goForm = () => {
+      setOpen(false);
+      const f = document.getElementById('contacto');
+      if (f) f.scrollIntoView({ behavior: 'smooth' });
+      else location.href = '/#contacto';
+    };
 
-  function removeTyping() {
-    document.getElementById('typing-indicator')?.remove();
-  }
+    const pick = (id: string, text: string) => {
+      track(id);
+      if (id === 'form') { goForm(); return; }
+      replies.innerHTML = '';
+      addMsg(text, false);
+      typing(true);
+      setTimeout(() => {
+        typing(false);
+        const r = R[id];
+        if (!r) return;
+        addMsg(r.text, true);
+        setTimeout(() => showReplies(r.options ?? INICIO), 250);
+      }, 600);
+    };
 
-  function showReplies(options: Option[]) {
-    repliesEl.innerHTML = '';
-    options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.textContent = opt.text;
-      btn.style.cssText = 'background:rgba(185,115,51,0.12); color:#B97333; border:1px solid rgba(185,115,51,0.3); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:600; cursor:pointer; transition:all 0.2s;';
-      btn.onmouseenter = () => { btn.style.background = 'rgba(185,115,51,0.25)'; };
-      btn.onmouseleave = () => { btn.style.background = 'rgba(185,115,51,0.12)'; };
-      btn.addEventListener('click', () => handleOption(opt.id, opt.text));
-      repliesEl.appendChild(btn);
-    });
-  }
+    const start = () => {
+      if (started) return;
+      started = true;
+      typing(true);
+      setTimeout(() => {
+        typing(false);
+        addMsg(WELCOME, true);
+        setTimeout(() => showReplies(INICIO), 250);
+      }, 500);
+    };
 
-  function handleOption(id: string, label: string) {
-    const lang = getLang();
-    const data = chatData[lang];
-
-    if (id === 'goto_form') {
-      document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' });
-      toggleChat();
-      return;
+    function setOpen(v: boolean) {
+      open = v;
+      win!.hidden = !open;
+      toggle!.setAttribute('aria-expanded', String(open));
+      label!.textContent = open ? 'CERRAR' : '¿NECESITAS AYUDA?';
+      if (open) { start(); track('abrir'); } else { toggle!.focus({ preventScroll: true }); }
     }
 
-    repliesEl.innerHTML = '';
-    addMessage(label, false);
-    showTyping();
-
-    setTimeout(() => {
-      removeTyping();
-      const resp = data.responses[id];
-      if (!resp) return;
-      addMessage(resp.text, true);
-      const opts = resp.options ?? data.initialOptions;
-      setTimeout(() => showReplies(opts), 300);
-    }, 700);
+    toggle.addEventListener('click', () => setOpen(!open));
+    closeBtn.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) setOpen(false); });
   }
-
-  function initChat() {
-    if (initialized) return;
-    initialized = true;
-    msgEl.innerHTML = '';
-    repliesEl.innerHTML = '';
-    const data = chatData[getLang()];
-    showTyping();
-    setTimeout(() => {
-      removeTyping();
-      addMessage(data.welcome, true);
-      setTimeout(() => showReplies(data.initialOptions), 400);
-    }, 600);
-  }
-
-  function toggleChat() {
-    isOpen = !isOpen;
-    if (isOpen) {
-      chatWin.classList.remove('hidden');
-      chatWin.classList.add('flex');
-      (chatWin as HTMLElement).style.flexDirection = 'column';
-      iconOpen.classList.add('hidden');
-      iconClose.classList.remove('hidden');
-      initChat();
-    } else {
-      chatWin.classList.add('hidden');
-      chatWin.classList.remove('flex');
-      iconOpen.classList.remove('hidden');
-      iconClose.classList.add('hidden');
-    }
-  }
-
-  toggle.addEventListener('click', toggleChat);
-  closeBtn.addEventListener('click', toggleChat);
-
-  // Reset on language change so it re-initializes in new language
-  document.addEventListener('languagechange', () => {
-    if (isOpen) {
-      initialized = false;
-      initChat();
-    } else {
-      initialized = false;
-    }
-  });
 </script>
